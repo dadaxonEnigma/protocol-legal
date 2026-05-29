@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Protocol</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+      color: #111111;
+      background: #EFEDE8;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+    header { border-bottom: 1px solid #1A1A1A; padding-bottom: 20px; margin-bottom: 40px; }
+    header p { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #6B6864; margin-top: 6px; }
+    h1 { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; }
+    h2 { font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #6B6864; margin: 40px 0 12px; }
+    p  { margin-bottom: 12px; color: #111111; }
+    ul { padding-left: 20px; margin-bottom: 12px; }
+    li { margin-bottom: 6px; }
+    a  { color: #DC2626; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .badge {
+      display: inline-block;
+      background: #111111;
+      color: #EFEDE8;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      margin-bottom: 24px;
+    }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 14px; }
+    th { text-align: left; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #6B6864; padding: 8px 12px; border-bottom: 1px solid #1A1A1A; }
+    td { padding: 10px 12px; border-bottom: 1px solid #D4D0C7; vertical-align: top; }
+    footer { margin-top: 60px; padding-top: 20px; border-top: 1px solid #D4D0C7; font-size: 12px; color: #6B6864; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="badge">PROTOCOL</div>
+  <h1>Privacy Policy.</h1>
+  <p>Effective date: 29 May 2026 &nbsp;·&nbsp; Version 1.0</p>
+</header>
+
+<h2>1. Who We Are</h2>
+<p>
+  Protocol is a personal self-experimentation app developed and operated by
+  <strong>Protocol App</strong> ("we", "us", "our"). If you have any questions
+  about this policy, contact us at
+  <a href="mailto:enigmafischer@gmail.com">enigmafischer@gmail.com</a>.
+</p>
+<p>
+  This Privacy Policy explains what data we collect, how we use it, and your
+  rights as a user — particularly under the EU General Data Protection Regulation
+  (GDPR).
+</p>
+
+<h2>2. Data We Collect</h2>
+
+<p>Protocol is designed with a <strong>local-first</strong> philosophy.
+All your experiment data lives on your device by default. An account and cloud
+backup are entirely optional.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Data</th>
+      <th>Where it lives</th>
+      <th>Required?</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Experiment runs</strong> — which protocol you started, when, for how many days</td>
+      <td>Local device (SQLite)</td>
+      <td>Core function</td>
+    </tr>
+    <tr>
+      <td><strong>Daily check-ins</strong> — date, whether the protocol task was completed, optional text note</td>
+      <td>Local device</td>
+      <td>Core function</td>
+    </tr>
+    <tr>
+      <td><strong>Metric values</strong> — self-reported numerical wellness scores (e.g. energy 7/10, mood 6/10, sleep duration 7.5 h). These are numbers you enter manually; we do not access any device sensors, health APIs, or wearables.</td>
+      <td>Local device</td>
+      <td>Core function</td>
+    </tr>
+    <tr>
+      <td><strong>Verdicts &amp; kept habits</strong> — your keep/drop decision at the end of an experiment, optional note</td>
+      <td>Local device</td>
+      <td>Core function</td>
+    </tr>
+    <tr>
+      <td><strong>App settings</strong> — theme, language, notification time</td>
+      <td>Local device (SharedPreferences)</td>
+      <td>Core function</td>
+    </tr>
+    <tr>
+      <td><strong>Email address &amp; password</strong> — only if you create a backup account</td>
+      <td>Supabase (cloud, EU region)</td>
+      <td>Optional</td>
+    </tr>
+    <tr>
+      <td><strong>Optional profile</strong> — age range, gender, country (for aggregate analytics only)</td>
+      <td>Supabase (cloud, EU region)</td>
+      <td>Optional</td>
+    </tr>
+    <tr>
+      <td><strong>Backup copy of all local data</strong> — experiment runs, check-ins, metric values, verdicts — uploaded only when you explicitly tap "Backup Now"</td>
+      <td>Supabase (cloud, EU region)</td>
+      <td>Optional</td>
+    </tr>
+    <tr>
+      <td><strong>Subscription status</strong> — whether you are on a free or paid plan, purchase date, renewal date</td>
+      <td>RevenueCat &amp; Google Play / App Store</td>
+      <td>Needed for subscription</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>We do <strong>not</strong> collect: precise location, contact lists, photos,
+microphone, camera, device identifiers beyond what the platform provides for
+in-app purchases.</p>
+
+<h2>3. How We Use Your Data</h2>
+<ul>
+  <li><strong>Providing the service</strong> — running experiments, logging check-ins, calculating adherence and metric deltas.</li>
+  <li><strong>Cross-device backup and restore</strong> — syncing your data between devices when you choose to create an account.</li>
+  <li><strong>Subscription management</strong> — verifying your plan, unlocking paid features.</li>
+  <li><strong>Aggregate product improvement</strong> — anonymous, non-identifying usage patterns (e.g. most popular experiment categories). We never sell or share identifiable data with advertisers.</li>
+</ul>
+
+<p>The legal basis for processing (GDPR Art. 6):</p>
+<ul>
+  <li><strong>Performance of a contract</strong> — delivering the core app features you signed up for.</li>
+  <li><strong>Legitimate interest</strong> — improving the product through aggregated analytics.</li>
+  <li><strong>Consent</strong> — optional profile fields (age range, gender, country).</li>
+</ul>
+
+<h2>4. Data Storage and Security</h2>
+<p>
+  Local data is stored in an SQLite database on your device, protected by the
+  operating system's standard app sandbox. Cloud backup data is stored on
+  <strong>Supabase</strong>, hosted on servers in the <strong>European Union</strong>.
+  Supabase enforces Row-Level Security: each user can only access their own records.
+  Data in transit is encrypted via TLS 1.2+.
+</p>
+<p>
+  Passwords are never stored in plain text. Supabase Auth uses bcrypt hashing.
+</p>
+
+<h2>5. Third-Party Services</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Service</th>
+      <th>Purpose</th>
+      <th>Data shared</th>
+      <th>Privacy policy</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Supabase</strong></td>
+      <td>Cloud database &amp; authentication</td>
+      <td>Account credentials, backup data</td>
+      <td><a href="https://supabase.com/privacy" target="_blank">supabase.com/privacy</a></td>
+    </tr>
+    <tr>
+      <td><strong>RevenueCat</strong></td>
+      <td>Subscription management</td>
+      <td>Anonymous device ID, purchase receipts</td>
+      <td><a href="https://www.revenuecat.com/privacy" target="_blank">revenuecat.com/privacy</a></td>
+    </tr>
+    <tr>
+      <td><strong>Google Play / App Store</strong></td>
+      <td>App distribution &amp; payment processing</td>
+      <td>Purchase receipts (via your store account)</td>
+      <td>Google / Apple respective policies</td>
+    </tr>
+  </tbody>
+</table>
+<p>We do not use advertising SDKs, tracking pixels, or third-party analytics.</p>
+
+<h2>6. Your Rights (GDPR)</h2>
+<p>If you are in the EU / EEA, you have the following rights:</p>
+<ul>
+  <li><strong>Access</strong> — request a copy of all data we hold about you.</li>
+  <li><strong>Correction</strong> — correct inaccurate profile data.</li>
+  <li><strong>Erasure</strong> — delete all your data. You can do this from Settings → Delete All Data at any time. To also delete your cloud account, contact us.</li>
+  <li><strong>Portability</strong> — export your experiment history as a CSV from Settings → Export Data.</li>
+  <li><strong>Restriction &amp; Objection</strong> — restrict processing or object to legitimate-interest processing.</li>
+  <li><strong>Lodge a complaint</strong> — with your local data protection authority.</li>
+</ul>
+<p>To exercise any right, contact <a href="mailto:enigmafischer@gmail.com">enigmafischer@gmail.com</a>. We will respond within 30 days.</p>
+
+<h2>7. Data Retention</h2>
+<ul>
+  <li><strong>Local data</strong> — retained until you delete it from the app or uninstall.</li>
+  <li><strong>Cloud backup</strong> — retained until you request deletion or close your account.</li>
+  <li><strong>Subscription records</strong> — retained as required by payment processors (typically 7 years for financial records).</li>
+</ul>
+
+<h2>8. Children</h2>
+<p>Protocol is not directed at children under 16. We do not knowingly collect
+data from children. If you believe a child has provided us data, contact us
+and we will delete it promptly.</p>
+
+<h2>9. Changes to This Policy</h2>
+<p>We may update this policy as the app evolves. Material changes will be
+communicated via an in-app notice. The "Effective date" at the top of this
+page reflects the latest version.</p>
+
+<h2>10. Contact</h2>
+<p>
+  Protocol App<br />
+  <a href="mailto:enigmafischer@gmail.com">enigmafischer@gmail.com</a>
+</p>
+
+<footer>
+  Protocol · Built for people who test before they commit. · v1.0
+</footer>
+
+</body>
+</html>
