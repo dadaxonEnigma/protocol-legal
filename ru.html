@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Protocol — Проводи эксперименты. Оставляй то, что работает.</title>
+  <meta name="description" content="Protocol — личная лаборатория для самоэкспериментов. Запускай протоколы, отслеживай метрики, делай осознанный вывод: продолжить или отказаться." />
+  <meta property="og:title" content="Protocol — Проводи эксперименты. Оставляй то, что работает." />
+  <meta property="og:description" content="Не трекер привычек. Личная лаборатория. Бесплатно на Android." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:     #EFEDE8;
+      --panel:  #E5E2DC;
+      --ink:    #111111;
+      --dim:    #6B6864;
+      --fade:   #A3A099;
+      --line:   #1A1A1A;
+      --hair:   #D4D0C7;
+      --accent: #DC2626;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ── */
+    nav {
+      border-bottom: 1px solid var(--line);
+      padding: 0 24px;
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 100;
+    }
+    .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-logo-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--accent);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .nav-right { display: flex; align-items: center; gap: 20px; }
+    .nav-lang {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--dim);
+      text-decoration: none;
+    }
+    .nav-lang:hover { color: var(--ink); }
+    .btn {
+      display: inline-block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 10px 20px;
+      background: var(--ink);
+      color: var(--bg);
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.8; }
+
+    /* ── HERO ── */
+    .hero { border-bottom: 1px solid var(--line); padding: 80px 24px 72px; }
+    .hero-inner { max-width: 1080px; margin: 0 auto; }
+    .hero-tag {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(38px, 6.5vw, 74px);
+      font-weight: 700;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      max-width: 860px;
+      margin-bottom: 32px;
+    }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero-sub { font-size: 18px; line-height: 1.6; color: var(--dim); max-width: 560px; margin-bottom: 48px; }
+    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .hero-note { font-size: 12px; color: var(--fade); letter-spacing: 0.02em; }
+
+    /* ── SCREENSHOTS SLIDER ── */
+    .screenshots { background: #0A0A0A; border-bottom: 1px solid #000; overflow: hidden; }
+    .screenshots-header { max-width: 1080px; margin: 0 auto; padding: 48px 24px 36px; display: flex; justify-content: space-between; align-items: flex-end; }
+    .screenshots-header-left .section-label-dark {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: #6B6864;
+      margin-bottom: 10px;
+    }
+    .screenshots-header-left h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #EFEDE8;
+      line-height: 1.1;
+    }
+    .slider-counter { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600; color: #6B6864; letter-spacing: 0.08em; }
+    .slider-wrap { position: relative; display: flex; align-items: center; justify-content: center; padding: 0 64px; min-height: 540px; }
+    .slider-track { position: relative; width: 280px; height: 500px; flex-shrink: 0; }
+    .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.45s ease; pointer-events: none; display: flex; flex-direction: column; align-items: center; }
+    .slide.active { opacity: 1; pointer-events: auto; }
+    .slide img { width: 100%; height: 100%; object-fit: contain; display: block; user-select: none; -webkit-user-drag: none; }
+    .slider-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      background: transparent;
+      border: 1px solid #333;
+      color: #EFEDE8;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.15s, background 0.15s;
+      z-index: 10;
+    }
+    .slider-btn:hover { border-color: #EFEDE8; background: rgba(255,255,255,0.06); }
+    .slider-btn.prev { left: 16px; }
+    .slider-btn.next { right: 16px; }
+    .slider-caption-wrap { max-width: 1080px; margin: 0 auto; padding: 20px 24px 0; min-height: 48px; display: flex; align-items: flex-start; justify-content: center; }
+    .slide-caption { font-family: 'Inter', sans-serif; font-size: 14px; color: #A3A099; text-align: center; line-height: 1.5; display: none; }
+    .slide-caption.active { display: block; }
+    .slider-footer { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 24px 24px 48px; }
+    .dot { width: 6px; height: 6px; border-radius: 0; background: #333; border: none; cursor: pointer; transition: background 0.2s, transform 0.2s; padding: 0; }
+    .dot.active { background: var(--accent); transform: scale(1.4); }
+
+    /* ── CONTRAST ── */
+    .contrast { border-bottom: 1px solid var(--line); padding: 72px 24px; }
+    .contrast-inner { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1px 1fr; }
+    .contrast-col { padding: 0 40px; }
+    .contrast-col:first-child { padding-left: 0; }
+    .contrast-col:last-child { padding-right: 0; }
+    .contrast-divider { background: var(--hair); }
+    .contrast-label { font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--fade); margin-bottom: 20px; }
+    .contrast-title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(22px, 3vw, 32px); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .contrast-title.accent { color: var(--accent); }
+    .contrast-body { color: var(--dim); font-size: 15px; line-height: 1.65; }
+
+    /* ── LOOP ── */
+    .loop { border-bottom: 1px solid var(--line); }
+    .loop-header { padding: 56px 24px 40px; border-bottom: 1px solid var(--hair); }
+    .loop-header-inner { max-width: 1080px; margin: 0 auto; }
+    .section-label { font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--dim); margin-bottom: 12px; }
+    .section-title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(24px, 3.5vw, 38px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; }
+    .loop-steps { max-width: 1080px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: repeat(4, 1fr); }
+    .loop-step { padding: 40px 28px 44px; border-right: 1px solid var(--hair); }
+    .loop-step:first-child { padding-left: 0; }
+    .loop-step:last-child { border-right: none; padding-right: 0; }
+    .step-num { font-family: 'Space Grotesk', sans-serif; font-size: 48px; font-weight: 700; letter-spacing: -0.04em; color: var(--hair); margin-bottom: 20px; line-height: 1; }
+    .step-title { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); margin-bottom: 12px; }
+    .step-body { font-size: 14px; color: var(--dim); line-height: 1.6; }
+
+    /* ── PROTOCOLS ── */
+    .protocols { border-bottom: 1px solid var(--line); }
+    .protocols-header { padding: 56px 24px 0; border-bottom: 1px solid var(--hair); }
+    .protocols-header-inner { max-width: 1080px; margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-end; padding-bottom: 28px; }
+    .protocols-note { font-size: 13px; color: var(--dim); text-align: right; max-width: 240px; }
+    .protocols-grid { max-width: 1080px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: repeat(3, 1fr); }
+    .protocol-item { padding: 24px 0; border-bottom: 1px solid var(--hair); display: flex; gap: 16px; align-items: flex-start; }
+    .protocol-num { font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 600; color: var(--fade); letter-spacing: 0.04em; min-width: 28px; padding-top: 2px; }
+    .protocol-info { flex: 1; }
+    .protocol-cat { font-family: 'Space Grotesk', sans-serif; font-size: 9px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--fade); margin-bottom: 4px; }
+    .protocol-name { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 2px; line-height: 1.25; }
+    .protocol-days { font-size: 12px; color: var(--dim); }
+    .protocol-item:nth-child(3n+1) { padding-right: 28px; }
+    .protocol-item:nth-child(3n+2) { padding-left: 20px; padding-right: 20px; border-left: 1px solid var(--hair); border-right: 1px solid var(--hair); }
+    .protocol-item:nth-child(3n)   { padding-left: 28px; }
+    .protocol-item:nth-last-child(-n+3) { border-bottom: none; }
+
+    /* ── PRO ── */
+    .pro { border-bottom: 1px solid var(--line); background: var(--panel); }
+    .pro-inner { max-width: 1080px; margin: 0 auto; padding: 64px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .pro h2 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(28px, 4vw, 44px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: 20px; }
+    .pro-body { color: var(--dim); font-size: 15px; line-height: 1.65; margin-bottom: 32px; }
+    .pro-features { list-style: none; }
+    .pro-features li { padding: 14px 0; border-bottom: 1px solid var(--hair); font-size: 14px; color: var(--ink); display: flex; align-items: center; gap: 12px; }
+    .pro-features li:first-child { border-top: 1px solid var(--hair); }
+    .pro-dot { width: 6px; height: 6px; background: var(--accent); flex-shrink: 0; }
+    .pro-price { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: var(--dim); margin-top: 24px; }
+
+    /* ── FOOTER ── */
+    footer { padding: 36px 24px; border-top: 1px solid var(--hair); }
+    .footer-inner { max-width: 1080px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .footer-copy { font-size: 12px; color: var(--fade); }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { font-size: 12px; color: var(--dim); text-decoration: none; }
+    .footer-links a:hover { color: var(--ink); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .contrast-inner { grid-template-columns: 1fr; }
+      .contrast-divider { display: none; }
+      .contrast-col { padding: 0; margin-bottom: 40px; }
+      .contrast-col:last-child { margin-bottom: 0; }
+      .loop-steps { grid-template-columns: 1fr 1fr; }
+      .loop-step { border-bottom: 1px solid var(--hair); padding-left: 0 !important; }
+      .loop-step:nth-child(2n) { border-right: none; }
+      .loop-step:nth-child(2n+1) { border-right: 1px solid var(--hair); }
+      .loop-step:nth-last-child(-n+2) { border-bottom: none; }
+      .protocols-grid { grid-template-columns: 1fr 1fr; }
+      .protocol-item:nth-child(3n+1),
+      .protocol-item:nth-child(3n+2),
+      .protocol-item:nth-child(3n)   { padding: 20px 0; border-left: none; border-right: none; }
+      .protocol-item:nth-child(2n)   { padding-left: 20px; border-left: 1px solid var(--hair); }
+      .protocol-item:nth-last-child(-n+3) { border-bottom: 1px solid var(--hair); }
+      .protocol-item:nth-last-child(-n+2) { border-bottom: none; }
+      .pro-inner { grid-template-columns: 1fr; gap: 40px; }
+      .slider-wrap { padding: 0 52px; min-height: 420px; }
+      .slider-track { width: 220px; height: 390px; }
+      .protocols-header-inner { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .protocols-note { text-align: left; }
+    }
+    @media (max-width: 480px) {
+      .hero { padding: 48px 24px 52px; }
+      .loop-steps { grid-template-columns: 1fr; }
+      .loop-step { border-right: none !important; border-bottom: 1px solid var(--hair); }
+      .loop-step:last-child { border-bottom: none; }
+      .protocols-grid { grid-template-columns: 1fr; }
+      .protocol-item:nth-child(n) { padding: 20px 0; border-left: none; border-right: none; border-bottom: 1px solid var(--hair); }
+      .protocol-item:last-child { border-bottom: none; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        Protocol <span class="nav-logo-dot"></span>
+      </a>
+      <div class="nav-right">
+        <a href="index.html" class="nav-lang">EN</a>
+        <a href="https://play.google.com/store/apps/details?id=dev.protocol.protocol" class="btn" target="_blank" rel="noopener">Скачать</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="hero-tag">Лаборатория самоэкспериментов · Бесплатно на Android</p>
+      <h1>Не трекер привычек.<br><em>Личная лаборатория.</em></h1>
+      <p class="hero-sub">
+        Запускай ограниченные по времени эксперименты на себе. Фиксируй ежедневный прогресс.
+        Отслеживай изменения метрик. В конце — одно осознанное решение:
+        оставить или отказаться.
+      </p>
+      <div class="hero-cta">
+        <a href="https://play.google.com/store/apps/details?id=dev.protocol.protocol" class="btn" target="_blank" rel="noopener">Скачать в Google Play</a>
+        <span class="hero-note">Бесплатно · Без рекламы · Android</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREENSHOTS SLIDER -->
+  <section class="screenshots">
+    <div class="screenshots-header">
+      <div class="screenshots-header-left">
+        <p class="section-label-dark">Приложение</p>
+        <h2>Создан для ясности,<br>не мотивации.</h2>
+      </div>
+      <span class="slider-counter" id="sliderCounter">1 / 6</span>
+    </div>
+
+    <div class="slider-wrap">
+      <button class="slider-btn prev" id="sliderPrev" aria-label="Назад">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M10 3L5 8L10 13" stroke="#EFEDE8" stroke-width="1.5" stroke-linecap="square"/>
+        </svg>
+      </button>
+
+      <div class="slider-track" id="sliderTrack">
+        <div class="slide active"><img src="01.png" alt="Экран запуска Protocol" draggable="false" /></div>
+        <div class="slide"><img src="02.png" alt="Библиотека протоколов" draggable="false" /></div>
+        <div class="slide"><img src="03.png" alt="Фиксация базовых метрик до старта" draggable="false" /></div>
+        <div class="slide"><img src="04.png" alt="Прогресс и графики метрик" draggable="false" /></div>
+        <div class="slide"><img src="05.png" alt="Вердикт — оставить или отказаться" draggable="false" /></div>
+        <div class="slide"><img src="06.png" alt="Журнал завершённых экспериментов" draggable="false" /></div>
+      </div>
+
+      <button class="slider-btn next" id="sliderNext" aria-label="Вперёд">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M6 3L11 8L6 13" stroke="#EFEDE8" stroke-width="1.5" stroke-linecap="square"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="slider-caption-wrap">
+      <p class="slide-caption active">Чистый старт. Лаборатория ждёт.</p>
+      <p class="slide-caption">15 готовых протоколов — или создай собственный с кастомными метриками.</p>
+      <p class="slide-caption">День 0: зафиксируй исходные данные до начала эксперимента.</p>
+      <p class="slide-caption">Смотри как двигаются твои метрики. Цифры не льстят.</p>
+      <p class="slide-caption">Данные сказали своё. Оставить или отказаться — твой выбор, подкреплённый фактами.</p>
+      <p class="slide-caption">Каждый завершённый эксперимент сохранён навсегда. Твоя личная доказательная база.</p>
+    </div>
+
+    <div class="slider-footer">
+      <button class="dot active" data-index="0" aria-label="Слайд 1"></button>
+      <button class="dot" data-index="1" aria-label="Слайд 2"></button>
+      <button class="dot" data-index="2" aria-label="Слайд 3"></button>
+      <button class="dot" data-index="3" aria-label="Слайд 4"></button>
+      <button class="dot" data-index="4" aria-label="Слайд 5"></button>
+      <button class="dot" data-index="5" aria-label="Слайд 6"></button>
+    </div>
+  </section>
+
+  <!-- CONTRAST -->
+  <section class="contrast">
+    <div class="contrast-inner">
+      <div class="contrast-col">
+        <p class="contrast-label">Трекер привычек</p>
+        <h2 class="contrast-title">Ты сделал это сегодня?</h2>
+        <p class="contrast-body">
+          Считает серии. Поощряет постоянство. Говорит, пришёл ли ты —
+          но никогда не объясняет, дало ли это результат. Запускаешь вечно
+          и надеешься, что что-то изменится.
+        </p>
+      </div>
+      <div class="contrast-divider"></div>
+      <div class="contrast-col">
+        <p class="contrast-label">Protocol</p>
+        <h2 class="contrast-title accent">Это действительно работает?</h2>
+        <p class="contrast-body">
+          Запускает эксперименты. Фиксирует исходные данные. Измеряет результаты.
+          В конце каждого протокола ты принимаешь осознанное решение —
+          стоит продолжать или нет. Постепенно накапливается личная база знаний:
+          что конкретно работает именно для тебя.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOOP -->
+  <section class="loop">
+    <div class="loop-header">
+      <div class="loop-header-inner">
+        <p class="section-label">Как это работает</p>
+        <h2 class="section-title">Четыре шага. Одно осознанное решение.</h2>
+      </div>
+    </div>
+    <div class="loop-steps">
+      <div class="loop-step">
+        <div class="step-num">01</div>
+        <p class="step-title">Выбор</p>
+        <p class="step-body">Выбери из 15 готовых протоколов — или создай свой с кастомными метриками и длительностью.</p>
+      </div>
+      <div class="loop-step">
+        <div class="step-num">02</div>
+        <p class="step-title">Запуск</p>
+        <p class="step-body">Фиксируй простой ежедневный чек-ин 14–30 дней. Выполнил протокол? Что показывают метрики?</p>
+      </div>
+      <div class="loop-step">
+        <div class="step-num">03</div>
+        <p class="step-title">Прогресс</p>
+        <p class="step-body">Смотри процент выполнения, графики трендов и изменение метрик относительно базовых значений.</p>
+      </div>
+      <div class="loop-step">
+        <div class="step-num">04</div>
+        <p class="step-title">Вердикт</p>
+        <p class="step-body">Оставить. Отказаться. Бросить. Одно явное решение — подкреплённое собственными данными.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROTOCOLS -->
+  <section class="protocols">
+    <div class="protocols-header">
+      <div class="protocols-header-inner">
+        <div>
+          <p class="section-label">Библиотека протоколов</p>
+          <h2 class="section-title">15 готовых экспериментов.<br>Запускай прямо сейчас.</h2>
+        </div>
+        <p class="protocols-note">Или создай собственный с кастомными шагами, метриками и длительностью.</p>
+      </div>
+    </div>
+    <div class="protocols-grid">
+
+      <div class="protocol-item">
+        <span class="protocol-num">001</span>
+        <div class="protocol-info">
+          <p class="protocol-cat">Физиология</p>
+          <p class="protocol-name">Без добавленного сахара</p>
+          <p class="protocol-days">21 день</p>
+        </div>
+      </div>
+
+      <div class="protocol-item">
+        <span class="protocol-num">002</span>
+        <div class="protocol-info">
+          <p class="protocol-cat">Физиология</p>
+          <p class="protocol-name">Протокол холодного душа</p>
+          <p class="protocol-days">14 дней</p>
+        </div>
+      </div>
+
+      <div class="protocol-item">
+        <span class="protocol-num">003</span>
+        <div class="protocol-info">
+          <p class="protocol-cat">Фокус</p>
+          <p class="protocol-name">Утро без телефона</p>
+          <p class="protocol-days">30 дней</p>
+        </div>
+      </div>
+
+      <div class="protocol-item">
+        <span class="protocol-num">004</span>
+        <div class="protocol-info">
+          <p class="protocol-cat">Дисциплина</p>
+          <p class="protocol-name">10 000 шагов</p>
+          <p class="protocol-days">30 дней</p>
+        </div>
+      </div>
+
+      <div class="protocol-item">
+        <span class="protocol-num">005</span>
+        <div class="protocol-info">
+          <p class="protocol-cat">Физиология</p>
+          <p class="protocol-name">Без алкоголя</p>
+          <p class="protocol-days">30 дней</p>
+        </div>
+      </div>
+
+      <div class="protocol-item">
+        <span class="protocol-num">006</span>
+        <div class="protocol-info">
+          <p class="protocol-cat">Физиология</p>
+          <p class="protocol-name">Отбой в 22:00</p>
+          <p class="protocol-days">21 день</p>
+        </div>
+      </div>
+
+      <div class="protocol-item">
+        <span class="protocol-num">007</span>
+        <div class="protocol-info">
+          <p class="protocol-cat">Фокус</p>
+          <p class="protocol-name">Глубокая концентрация</p>
+          <p class="protocol-days">30 дней</p>
+        </div>
+      </div>
+
+      <div class="protocol-item">
+        <span class="protocol-num">008</span>
+        <div class="protocol-info">
+          <p class="protocol-cat">Физиология</p>
+          <p class="protocol-name">Гигиена восстановительного сна</p>
+          <p class="protocol-days">21 день</p>
+        </div>
+      </div>
+
+      <div class="protocol-item">
+        <span class="protocol-num">009</span>
+        <div class="protocol-info">
+          <p class="protocol-cat">Дисциплина</p>
+          <p class="protocol-name">Ритуал завершения рабочего дня</p>
+          <p class="protocol-days">14 дней</p>
+        </div>
+      </div>
+
+      <div class="protocol-item">
+        <span class="protocol-num">010</span>
+        <div class="protocol-info">
+          <p class="protocol-cat">Физиология</p>
+          <p class="protocol-name">Утренний солнечный свет</p>
+          <p class="protocol-days">21 день</p>
+        </div>
+      </div>
+
+      <div class="protocol-item">
+        <span class="protocol-num">011</span>
+        <div class="protocol-info">
+          <p class="protocol-cat">Фокус</p>
+          <p class="protocol-name">Продуктивность по Помодоро</p>
+          <p class="protocol-days">14 дней</p>
+        </div>
+      </div>
+
+      <div class="protocol-item">
+        <span class="protocol-num">012</span>
+        <div class="protocol-info">
+          <p class="protocol-cat">Дисциплина</p>
+          <p class="protocol-name">Без новостей</p>
+          <p class="protocol-days">30 дней</p>
+        </div>
+      </div>
+
+      <div class="protocol-item">
+        <span class="protocol-num">013</span>
+        <div class="protocol-info">
+          <p class="protocol-cat">Фокус</p>
+          <p class="protocol-name">Стоическое утреннее ведение дневника</p>
+          <p class="protocol-days">30 дней</p>
+        </div>
+      </div>
+
+      <div class="protocol-item">
+        <span class="protocol-num">014</span>
+        <div class="protocol-info">
+          <p class="protocol-cat">Дисциплина</p>
+          <p class="protocol-name">NoFap</p>
+          <p class="protocol-days">14 дней</p>
+        </div>
+      </div>
+
+      <div class="protocol-item">
+        <span class="protocol-num">015</span>
+        <div class="protocol-info">
+          <p class="protocol-cat">Восстановление</p>
+          <p class="protocol-name">Тёплый душ</p>
+          <p class="protocol-days">14 дней</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PRO -->
+  <section class="pro">
+    <div class="pro-inner">
+      <div>
+        <h2>Иди глубже<br>с Pro.</h2>
+        <p class="pro-body">
+          Бесплатная версия даёт один активный эксперимент и полный доступ ко всем 15 протоколам.
+          Pro снимает ограничения — запускай столько экспериментов, сколько хочешь, одновременно.
+        </p>
+        <a href="https://play.google.com/store/apps/details?id=dev.protocol.protocol" class="btn" target="_blank" rel="noopener">Скачать бесплатно</a>
+        <p class="pro-price">Pro от €4,99 / месяц · 7 дней бесплатно</p>
+      </div>
+      <ul class="pro-features">
+        <li><span class="pro-dot"></span>Запускай несколько экспериментов одновременно</li>
+        <li><span class="pro-dot"></span>Неограниченное количество кастомных экспериментов</li>
+        <li><span class="pro-dot"></span>Экспорт данных в CSV</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <p class="footer-copy">© 2026 Protocol. Для тех, кто проверяет перед тем, как решить.</p>
+      <div class="footer-links">
+        <a href="privacy.html">Политика конфиденциальности</a>
+        <a href="terms.html">Условия использования</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var slides   = document.querySelectorAll('.slide');
+      var captions = document.querySelectorAll('.slide-caption');
+      var dots     = document.querySelectorAll('.dot');
+      var counter  = document.getElementById('sliderCounter');
+      var track    = document.getElementById('sliderTrack');
+      var current = 0, timer;
+
+      function goTo(n) {
+        slides[current].classList.remove('active');
+        captions[current].classList.remove('active');
+        dots[current].classList.remove('active');
+        current = (n + slides.length) % slides.length;
+        slides[current].classList.add('active');
+        captions[current].classList.add('active');
+        dots[current].classList.add('active');
+        counter.textContent = (current + 1) + ' / ' + slides.length;
+      }
+      function next() { goTo(current + 1); }
+      function prev() { goTo(current - 1); }
+      function startAuto() { timer = setInterval(next, 3800); }
+      function stopAuto()  { clearInterval(timer); }
+
+      document.getElementById('sliderNext').addEventListener('click', function () { stopAuto(); next(); startAuto(); });
+      document.getElementById('sliderPrev').addEventListener('click', function () { stopAuto(); prev(); startAuto(); });
+      dots.forEach(function (d) {
+        d.addEventListener('click', function () { stopAuto(); goTo(parseInt(d.dataset.index, 10)); startAuto(); });
+      });
+      document.querySelector('.slider-wrap').addEventListener('mouseenter', stopAuto);
+      document.querySelector('.slider-wrap').addEventListener('mouseleave', startAuto);
+
+      var touchStartX = 0;
+      track.addEventListener('touchstart', function (e) { touchStartX = e.touches[0].clientX; }, { passive: true });
+      track.addEventListener('touchend', function (e) {
+        var dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 40) { stopAuto(); dx < 0 ? next() : prev(); startAuto(); }
+      }, { passive: true });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { stopAuto(); next(); startAuto(); }
+        if (e.key === 'ArrowLeft')  { stopAuto(); prev(); startAuto(); }
+      });
+
+      startAuto();
+    })();
+  </script>
+
+</body>
+</html>
